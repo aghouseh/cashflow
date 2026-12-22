@@ -38,7 +38,7 @@ Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
 ```
 
-Without these headers, the SQLite blob lives only in worker memory and **vanishes on refresh** — onboarding appears to "lose" everything. In dev, the `sqlocal/vite` plugin (registered in `vite.config.ts`) sets the headers automatically. In production, the host serving `dist/client/` must add them itself. Mini's Caddy block for `cashflow.houza.org` includes both.
+Without these headers, the SQLite blob lives only in worker memory and **vanishes on refresh** — onboarding appears to "lose" everything. In dev, the `sqlocal/vite` plugin (registered in `vite.config.ts`) sets the headers automatically. In production, the host serving `dist/client/` must add them itself.
 
 Tables:
 - `balance_snapshot` — stream of observed balances. One row per civil date (`as_of` UNIQUE); re-writing the same date upserts that row. The projection engine treats the most recent snapshot (`MAX(as_of) <= today`) as its origin. Past snapshots stay around for audit + future drift visualization.
